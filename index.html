@@ -74,8 +74,17 @@ h1{font:500 clamp(27px,7vw,42px) Georgia,serif;letter-spacing:.04em;margin:0}
 <script>
 document.getElementById('save').addEventListener('click',()=>{
 const v=['BEGIN:VCARD','VERSION:3.0','N:Memon;Ahsan Ali;;;','FN:Ahsan Ali Memon','TITLE:Entrepreneur','EMAIL;TYPE=INTERNET:ahsanalimemon@yahoo.com','TEL;TYPE=CELL,VOICE:+923277447440','URL:https://growwardofficial.com','URL:https://instagram.com/memonahsan3','URL:https://www.linkedin.com/in/ahsan-ali-memon-866a2b456','END:VCARD'].join('\\r\\n');
-const u=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));
-const a=document.createElement('a');a.href=u;a.download='Ahsan-Ali-Memon.vcf';a.click();URL.revokeObjectURL(u);
+const blob=new Blob([v],{type:'text/vcard;charset=utf-8'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.target='_blank';
+a.rel='noopener';
+a.style.display='none';
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),60000);
 });
 </script>
 </body>
