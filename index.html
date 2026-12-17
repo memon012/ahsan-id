@@ -67,10 +67,17 @@ h1{font:500 clamp(27px,7vw,42px) Georgia,serif;letter-spacing:.04em;margin:0}
 <section class="sec"><p class="eyebrow">05 / GET IN TOUCH</p><div class="contacts">
 <a class="contact primary" href="mailto:ahsanalimemon@yahoo.com">✉ EMAIL ME</a>
 <a class="contact" href="https://wa.me/923277447440" target="_blank" rel="noopener noreferrer">◉ WHATSAPP</a>
-<a class="contact" href="/ahsan-ali-memon.vcf" style="grid-column:1/-1" target="_blank" rel="noopener"><span style="color:var(--gold)">＋</span>&nbsp; SAVE MY CONTACT</a>
+<button class="contact" id="save" type="button" style="grid-column:1/-1"><span style="color:var(--gold)">＋</span>&nbsp; SAVE MY CONTACT</button>
 </div></section>
 <footer class="footer"><b>AHSAN ID.</b>YOUR IDENTITY. YOUR JOURNEY.</footer>
 </main>
 
+<script>
+document.getElementById('save').addEventListener('click',()=>{
+const v=['BEGIN:VCARD','VERSION:3.0','N:Memon;Ahsan Ali;;;','FN:Ahsan Ali Memon','TITLE:Entrepreneur','EMAIL;TYPE=INTERNET:ahsanalimemon@yahoo.com','TEL;TYPE=CELL,VOICE:+923277447440','URL:https://ahsan-id-ahsan-ali9.vercel.app/','URL:https://growwardofficial.com','URL:https://instagram.com/memonahsan3','URL:https://www.linkedin.com/in/ahsan-ali-memon-866a2b456','END:VCARD'].join('\\r\\n');
+const u=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));
+const a=document.createElement('a');a.href=u;a.download='Ahsan-Ali-Memon.vcf';a.click();URL.revokeObjectURL(u);
+});
+</script>
 </body>
 </html>
